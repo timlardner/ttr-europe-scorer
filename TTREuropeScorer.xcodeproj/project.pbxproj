@@ -1,0 +1,317 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A10000010000000000000001 /* engine.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000001 /* engine.cpp */; };
+		A10000020000000000000002 /* ios_bridge.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A20000020000000000000002 /* ios_bridge.cpp */; };
+		A10000030000000000000003 /* ScanModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000030000000000000003 /* ScanModels.swift */; };
+		A10000040000000000000004 /* ARBoardScannerSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000040000000000000004 /* ARBoardScannerSession.swift */; };
+		A10000050000000000000005 /* TicketVisionScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000050000000000000005 /* TicketVisionScanner.swift */; };
+		A10000060000000000000006 /* LiveTicketVideoScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000060000000000000006 /* LiveTicketVideoScanner.swift */; };
+		A10000070000000000000007 /* ScannerHUDView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000070000000000000007 /* ScannerHUDView.swift */; };
+		A10000080000000000000008 /* TicketScannerSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000080000000000000008 /* TicketScannerSheet.swift */; };
+		A10000090000000000000009 /* FinalScoreboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000090000000000000009 /* FinalScoreboardView.swift */; };
+		A100000A000000000000000A /* TTREuropeScorerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200000A000000000000000A /* TTREuropeScorerApp.swift */; };
+		A100000B000000000000000B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A200000B000000000000000B /* Assets.xcassets */; };
+		A100000C000000000000000C /* europe_board.ttrb in Resources */ = {isa = PBXBuildFile; fileRef = A200000C000000000000000C /* europe_board.ttrb */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		A20000000000000000000000 /* TTREuropeScorer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TTREuropeScorer.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A20000010000000000000001 /* engine.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = cpp/src/engine.cpp; sourceTree = "<group>"; };
+		A20000020000000000000002 /* ios_bridge.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = cpp/src/ios_bridge.cpp; sourceTree = "<group>"; };
+		A20000030000000000000003 /* ScanModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ios/Sources/TTREuropeKit/Models/ScanModels.swift; sourceTree = "<group>"; };
+		A20000040000000000000004 /* ARBoardScannerSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ios/Sources/TTREuropeKit/AR/ARBoardScannerSession.swift; sourceTree = "<group>"; };
+		A20000050000000000000005 /* TicketVisionScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ios/Sources/TTREuropeKit/Vision/TicketVisionScanner.swift; sourceTree = "<group>"; };
+		A20000060000000000000006 /* LiveTicketVideoScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ios/Sources/TTREuropeKit/Vision/LiveTicketVideoScanner.swift; sourceTree = "<group>"; };
+		A20000070000000000000007 /* ScannerHUDView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ios/Sources/TTREuropeKit/Views/ScannerHUDView.swift; sourceTree = "<group>"; };
+		A20000080000000000000008 /* TicketScannerSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ios/Sources/TTREuropeKit/Views/TicketScannerSheet.swift; sourceTree = "<group>"; };
+		A20000090000000000000009 /* FinalScoreboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ios/Sources/TTREuropeKit/Views/FinalScoreboardView.swift; sourceTree = "<group>"; };
+		A200000A000000000000000A /* TTREuropeScorerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ios/App/TTREuropeScorerApp.swift; sourceTree = "<group>"; };
+		A200000B000000000000000B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = ios/App/Assets.xcassets; sourceTree = "<group>"; };
+		A200000C000000000000000C /* europe_board.ttrb */ = {isa = PBXFileReference; lastKnownFileType = file; path = cpp/data/europe_board.ttrb; sourceTree = "<group>"; };
+		A200000D000000000000000D /* engine.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = cpp/include/ttr/engine.hpp; sourceTree = "<group>"; };
+		A200000E000000000000000E /* ios_bridge.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = cpp/include/ttr/ios_bridge.h; sourceTree = "<group>"; };
+		A200000F000000000000000F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = ios/App/Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A30000010000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A40000000000000000000000 = {
+			isa = PBXGroup;
+			children = (
+				A40000010000000000000001 /* C++23 Core */,
+				A40000020000000000000002 /* iOS App */,
+				A40000030000000000000003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A40000010000000000000001 /* C++23 Core */ = {
+			isa = PBXGroup;
+			children = (
+				A200000D000000000000000D /* engine.hpp */,
+				A200000E000000000000000E /* ios_bridge.h */,
+				A20000010000000000000001 /* engine.cpp */,
+				A20000020000000000000002 /* ios_bridge.cpp */,
+				A200000C000000000000000C /* europe_board.ttrb */,
+			);
+			name = "C++23 Core";
+			sourceTree = "<group>";
+		};
+		A40000020000000000000002 /* iOS App */ = {
+			isa = PBXGroup;
+			children = (
+				A200000A000000000000000A /* TTREuropeScorerApp.swift */,
+				A200000F000000000000000F /* Info.plist */,
+				A200000B000000000000000B /* Assets.xcassets */,
+				A20000030000000000000003 /* ScanModels.swift */,
+				A20000040000000000000004 /* ARBoardScannerSession.swift */,
+				A20000050000000000000005 /* TicketVisionScanner.swift */,
+				A20000060000000000000006 /* LiveTicketVideoScanner.swift */,
+				A20000070000000000000007 /* ScannerHUDView.swift */,
+				A20000080000000000000008 /* TicketScannerSheet.swift */,
+				A20000090000000000000009 /* FinalScoreboardView.swift */,
+			);
+			name = "iOS App";
+			sourceTree = "<group>";
+		};
+		A40000030000000000000003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000000 /* TTREuropeScorer.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A50000010000000000000001 /* TTREuropeScorer */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A80000020000000000000002 /* Build configuration list for PBXNativeTarget "TTREuropeScorer" */;
+			buildPhases = (
+				A60000010000000000000001 /* Sources */,
+				A30000010000000000000001 /* Frameworks */,
+				A60000020000000000000002 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TTREuropeScorer;
+			productName = TTREuropeScorer;
+			productReference = A20000000000000000000000 /* TTREuropeScorer.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A70000010000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = A80000010000000000000001 /* Build configuration list for PBXProject "TTREuropeScorer" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A40000000000000000000000;
+			productRefGroup = A40000030000000000000003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A50000010000000000000001 /* TTREuropeScorer */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A60000020000000000000002 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A100000B000000000000000B /* Assets.xcassets in Resources */,
+				A100000C000000000000000C /* europe_board.ttrb in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A60000010000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000010000000000000001 /* engine.cpp in Sources */,
+				A10000020000000000000002 /* ios_bridge.cpp in Sources */,
+				A10000030000000000000003 /* ScanModels.swift in Sources */,
+				A10000040000000000000004 /* ARBoardScannerSession.swift in Sources */,
+				A10000050000000000000005 /* TicketVisionScanner.swift in Sources */,
+				A10000060000000000000006 /* LiveTicketVideoScanner.swift in Sources */,
+				A10000070000000000000007 /* ScannerHUDView.swift in Sources */,
+				A10000080000000000000008 /* TicketScannerSheet.swift in Sources */,
+				A10000090000000000000009 /* FinalScoreboardView.swift in Sources */,
+				A100000A000000000000000A /* TTREuropeScorerApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		A90000010000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++23";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 2;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/cpp/include",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				OTHER_CPLUSPLUSFLAGS = (
+					"$(inherited)",
+					"-O3",
+					"-ffast-math",
+				);
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		A90000020000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++23";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/cpp/include",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				OTHER_CPLUSPLUSFLAGS = (
+					"$(inherited)",
+					"-O3",
+					"-ffast-math",
+				);
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		A90000030000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ios/App/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.timlardner.ttreurope;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = cpp/include/ttr/ios_bridge.h;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A90000040000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ios/App/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.timlardner.ttreurope;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = cpp/include/ttr/ios_bridge.h;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A80000010000000000000001 /* Build configuration list for PBXProject "TTREuropeScorer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A90000010000000000000001 /* Debug */,
+				A90000020000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A80000020000000000000002 /* Build configuration list for PBXNativeTarget "TTREuropeScorer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A90000030000000000000003 /* Debug */,
+				A90000040000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A70000010000000000000001 /* Project object */;
+}

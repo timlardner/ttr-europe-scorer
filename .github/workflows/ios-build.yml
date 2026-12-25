@@ -1,0 +1,32 @@
+name: iOS Xcode & C++23 Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  xcode-ios-build:
+    name: Build iOS App (macOS Xcode + C++23)
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show Xcode & Clang versions
+        run: |
+          xcodebuild -version
+          clang++ --version
+
+      - name: Build TTREuropeScorer iOS App (arm64 device target, unsigned)
+        run: |
+          xcodebuild \
+            -project TTREuropeScorer.xcodeproj \
+            -scheme TTREuropeScorer \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build

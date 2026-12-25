@@ -1,0 +1,25 @@
+# C++ / CMake build artifacts
+cpp/build/
+cpp/data/full_board_stream.bin
+cpp/data/closeup_pan_stream.bin
+
+# Large intermediate Python calibration outputs (europe_board.ttrb & EuropeBoardReference.jpg are tracked)
+assets/*.png
+assets/*.jpg
+assets/*.npz
+output/*.png
+output/*.jpg
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Xcode / SwiftPM
+.build/
+.swiftpm/
+DerivedData/
+xcuserdata/
+*.xcuserdata
+*.xcworkspace/xcuserdata/
+.DS_Store
