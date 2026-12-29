@@ -40,7 +40,7 @@ jobs:
             CODE_SIGN_IDENTITY="" \
             build
 
-      - name: Package unsigned .ipa artifact (for SideStore / AltStore)
+      - name: Package unsigned .ipa artifact
         run: |
           mkdir -p build/Payload
           cp -R build/DerivedData/Build/Products/Release-iphoneos/TTREuropeScorer.app build/Payload/
@@ -53,41 +53,119 @@ jobs:
           retention-days: 30
 
   testflight-auto-refresh:
-    name: Archive & Upload Fresh Build to TestFlight
+    name: Cloud-Sign & Upload Fresh Build to TestFlight (Zero Mac/PC Setup)
     needs: xcode-ios-build
+    # Runs automatically on monthly schedule or manual "Run workflow" once ASC_KEY_ID secret is set
     if: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && vars.ENABLE_TESTFLIGHT == 'true' }}
     runs-on: macos-15
     env:
       APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
       ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
       ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
       ASC_PRIVATE_KEY_B64: ${{ secrets.ASC_PRIVATE_KEY_B64 }}
       DIST_CERT_P12_B64: ${{ secrets.DIST_CERT_P12_B64 }}
       DIST_CERT_PASSWORD: ${{ secrets.DIST_CERT_PASSWORD }}
+      BUNDLE_ID: ${{ vars.APP_BUNDLE_ID || 'com.timlardner.ttreurope' }}
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install Apple Distribution Certificate & App Store Connect API Key
+      - name: Materialize App Store Connect .p8 Key (& Optional .p12)
         run: |
-          KEYCHAIN_PATH="$RUNNER_TEMP/ttr-signing.keychain-db"
-          KEYCHAIN_PASS="$(uuidgen)"
-          security create-keychain -p "$KEYCHAIN_PASS" "$KEYCHAIN_PATH"
-          security set-keychain-settings -lut 21600 "$KEYCHAIN_PATH"
-          security unlock-keychain -p "$KEYCHAIN_PASS" "$KEYCHAIN_PATH"
+          mkdir -p "$HOME/.appstoreconnect/private_keys"
+          KEY_PATH="$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8"
+          if [ -n "$ASC_PRIVATE_KEY" ]; then
+            printf '%s\n' "$ASC_PRIVATE_KEY" > "$KEY_PATH"
+          elif [ -n "$ASC_PRIVATE_KEY_B64" ]; then
+            echo "$ASC_PRIVATE_KEY_B64" | base64 --decode > "$KEY_PATH"
+          else
+            echo "::error::Missing ASC_PRIVATE_KEY (plain-text .p8) secret"
+            exit 1
+          fi
+          chmod 600 "$KEY_PATH"
+          echo "KEY_PATH=$KEY_PATH" >> "$GITHUB_ENV"
 
-          CERT_PATH="$RUNNER_TEMP/dist.p12"
-          echo "$DIST_CERT_P12_B64" | base64 --decode > "$CERT_PATH"
-          security import "$CERT_PATH" -P "$DIST_CERT_PASSWORD" -A -t cert -f pkcs12 -k "$KEYCHAIN_PATH"
-          security set-key-partition-list -S apple-tool:,apple: -k "$KEYCHAIN_PASS" "$KEYCHAIN_PATH"
-          security list-keychain -d user -s "$KEYCHAIN_PATH" login.keychain-db
+          # Optional: import reusable .p12 if provided; otherwise exportArchive uses Apple Cloud-Managed Distribution Cert
+          if [ -n "$DIST_CERT_P12_B64" ]; then
+            KEYCHAIN_PATH="$RUNNER_TEMP/ttr-signing.keychain-db"
+            KEYCHAIN_PASS="$(uuidgen)"
+            security create-keychain -p "$KEYCHAIN_PASS" "$KEYCHAIN_PATH"
+            security set-keychain-settings -lut 21600 "$KEYCHAIN_PATH"
+            security unlock-keychain -p "$KEYCHAIN_PASS" "$KEYCHAIN_PATH"
+            echo "$DIST_CERT_P12_B64" | base64 --decode > "$RUNNER_TEMP/dist.p12"
+            security import "$RUNNER_TEMP/dist.p12" -P "$DIST_CERT_PASSWORD" -A -t cert -f pkcs12 -k "$KEYCHAIN_PATH"
+            security set-key-partition-list -S apple-tool:,apple: -k "$KEYCHAIN_PASS" "$KEYCHAIN_PATH"
+            security list-keychain -d user -s "$KEYCHAIN_PATH" login.keychain-db
+          fi
 
-          echo "$ASC_PRIVATE_KEY_B64" | base64 --decode > "$RUNNER_TEMP/AuthKey_${ASC_KEY_ID}.p8"
+      - name: Ensure Bundle ID Exists in Apple Developer Portal via ASC API
+        run: |
+          pip3 install --quiet pyjwt cryptography requests
+          python3 - << 'PY'
+          import os, time, jwt, requests
 
-      - name: Archive & Upload Directly to TestFlight
+          key_id = os.environ["ASC_KEY_ID"].strip()
+          issuer_id = os.environ["ASC_ISSUER_ID"].strip()
+          bundle_id = os.environ["BUNDLE_ID"].strip()
+          key_pem = open(os.environ["KEY_PATH"]).read()
+
+          now = int(time.time())
+          token = jwt.encode(
+              {"iss": issuer_id, "iat": now - 10, "exp": now + 900, "aud": "appstoreconnect-v1"},
+              key_pem,
+              algorithm="ES256",
+              headers={"kid": key_id, "typ": "JWT"},
+          )
+          hdrs = {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
+          r = requests.get(
+              "https://api.appstoreconnect.apple.com/v1/bundleIds",
+              headers=hdrs,
+              params={"filter[identifier]": bundle_id},
+              timeout=20,
+          )
+          r.raise_for_status()
+          existing = [x for x in r.json().get("data", []) if x["attributes"]["identifier"] == bundle_id]
+          if existing:
+              print(f"Bundle ID {bundle_id} already registered ({existing[0]['id']})")
+          else:
+              cr = requests.post(
+                  "https://api.appstoreconnect.apple.com/v1/bundleIds",
+                  headers=hdrs,
+                  json={
+                      "data": {
+                          "type": "bundleIds",
+                          "attributes": {
+                              "identifier": bundle_id,
+                              "name": "TTR Europe Scorer",
+                              "platform": "IOS",
+                          },
+                      }
+                  },
+                  timeout=20,
+              )
+              cr.raise_for_status()
+              print(f"Registered Bundle ID {bundle_id} automatically!")
+          PY
+
+      - name: Archive (Unsigned) & Cloud-Sign + Upload to TestFlight
         run: |
           BUILD_NUM="$(date -u +%Y%m%d%H%M)"
-          KEY_PATH="$RUNNER_TEMP/AuthKey_${ASC_KEY_ID}.p8"
 
+          # Phase 1: Create unsigned .xcarchive (no local Development .p12 needed!)
+          xcodebuild archive \
+            -project TTREuropeScorer.xcodeproj \
+            -scheme TTREuropeScorer \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/TTREuropeScorer.xcarchive" \
+            PRODUCT_BUNDLE_IDENTIFIER="$BUNDLE_ID" \
+            DEVELOPMENT_TEAM="$APPLE_TEAM_ID" \
+            CURRENT_PROJECT_VERSION="$BUILD_NUM" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
+
+          # Phase 2: Cloud-sign with Apple Managed Distribution Certificate & upload directly to TestFlight
           cat > "$RUNNER_TEMP/ExportOptions.plist" <<EOF
           <?xml version="1.0" encoding="UTF-8"?>
           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -101,22 +179,11 @@ jobs:
             <string>automatic</string>
             <key>teamID</key>
             <string>${APPLE_TEAM_ID}</string>
+            <key>manageAppVersionAndBuildNumber</key>
+            <false/>
           </dict>
           </plist>
           EOF
-
-          xcodebuild archive \
-            -project TTREuropeScorer.xcodeproj \
-            -scheme TTREuropeScorer \
-            -configuration Release \
-            -destination 'generic/platform=iOS' \
-            -archivePath "$RUNNER_TEMP/TTREuropeScorer.xcarchive" \
-            DEVELOPMENT_TEAM="$APPLE_TEAM_ID" \
-            CURRENT_PROJECT_VERSION="$BUILD_NUM" \
-            -allowProvisioningUpdates \
-            -authenticationKeyPath "$KEY_PATH" \
-            -authenticationKeyID "$ASC_KEY_ID" \
-            -authenticationKeyIssuerID "$ASC_ISSUER_ID"
 
           xcodebuild -exportArchive \
             -archivePath "$RUNNER_TEMP/TTREuropeScorer.xcarchive" \
