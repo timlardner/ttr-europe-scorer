@@ -1,7 +1,8 @@
 import Foundation
 
 #if canImport(AVFoundation) && canImport(UIKit) && canImport(Vision)
-import AVFoundation
+@preconcurrency import AVFoundation
+@preconcurrency import CoreVideo
 import UIKit
 import SwiftUI
 import Vision

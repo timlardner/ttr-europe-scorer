@@ -2,7 +2,7 @@ import Foundation
 import simd
 
 #if canImport(ARKit) && canImport(UIKit)
-import ARKit
+@preconcurrency import ARKit
 import UIKit
 import SwiftUI
 
@@ -28,9 +28,9 @@ public final class ARBoardScannerSession: NSObject, ObservableObject, ARSessionD
     private var didTriggerReadyHaptic = false
 
     /// Physical Ticket to Ride: Europe board dimensions (79.0 cm x 53.0 cm).
-    public static let physicalBoardWidthMeters: CGFloat = 0.79
-    private static let halfWidthCm: Float = 39.5
-    private static let halfHeightCm: Float = 26.5
+    nonisolated public static let physicalBoardWidthMeters: CGFloat = 0.79
+    nonisolated private static let halfWidthCm: Float = 39.5
+    nonisolated private static let halfHeightCm: Float = 26.5
 
     public init(engine: TTREngineBridge) {
         self.engine = engine
