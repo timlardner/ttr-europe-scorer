@@ -18,7 +18,7 @@ permissions:
 jobs:
   xcode-ios-build:
     name: Build iOS App (macOS Xcode + C++23)
-    runs-on: macos-15
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
 
@@ -57,7 +57,7 @@ jobs:
     needs: xcode-ios-build
     # Runs automatically on monthly schedule or manual "Run workflow" once ASC_KEY_ID secret is set
     if: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && vars.ENABLE_TESTFLIGHT == 'true' }}
-    runs-on: macos-15
+    runs-on: macos-latest
     env:
       APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
       ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
