@@ -21,6 +21,8 @@ targets:
       path: ios/App/Info.plist
     settings:
       base:
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: GQ6T2J82D8
         PRODUCT_BUNDLE_IDENTIFIER: io.lardner.apps.ttreurope
         SWIFT_VERSION: "6.0"
         SWIFT_OBJC_INTEROP_MODE: objcxx
